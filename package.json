@@ -9,6 +9,7 @@
     "lint": "tslint --project tsconfig.json",
     "prepublish": "tsc --declaration && npm run compile",
     "test": "mocha --import=tsx --timeout 15000 --fail-zero --exit",
+    "test:e2e": "tsx src/e2e.ts",
     "setup": "node --import=tsx src/setup.ts"
   },
   "keywords": [],
