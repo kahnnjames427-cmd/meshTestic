@@ -2,17 +2,14 @@
 
 ### End-to-End Tests
 
-End-to-end tests simulate real-world usage and test the common behavior flows in the device firmware from start to finish. These tests validate the system's behavior based on feedback through the device API level connections. 
+The default `pnpm test` run is safe for CI and does not require connected hardware. Hardware E2E tests are opt-in and test supported, already-flashed devices from [`devices.json`](devices.json).
 
-## Running the Tests
+Run them from an interactive terminal:
 
-To run the tests, follow these steps:
+```sh
+pnpm install
+pnpm run test:e2e
+```
 
-1. Ensure that node / pnpm and python-pip along with the meshtastic python package and platform-io are installed.
-2. Ensure that supported (devices)[devices.json] are connected via USB.
-3. Open a terminal in the project directory
-4. Run the command `pnpm i` to install dependencies.
-5. Run the command `pnpm run test` to install dependencies 
-
-The test suite will then be executed, and the results will be displayed in the terminal or command prompt.
+The runner lists detected devices and requires you to type `RUN` before proceeding. The tests read device configuration and send a test text message and waypoint over the mesh; they do not build or flash firmware. Use dedicated test devices and a test mesh, since other mesh users may receive the test traffic. Press **Ctrl+C** at any time to abort; test teardown closes the active serial connection.
 
